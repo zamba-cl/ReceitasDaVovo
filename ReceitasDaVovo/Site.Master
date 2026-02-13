@@ -1,0 +1,67 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ReceitasDaVovo.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="pt">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title></title>
+
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Bootstrap/css/bootstrap.css") %>" />
+    <link rel="stylesheet" href= "<%= ResolveUrl("~/Content/Site.css") %>"/>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <form id="form1" runat="server" enctype="multipart/form-data" class="flex-grow-1 d-flex flex-column">
+
+        <header>
+            <nav class="navbar navbar-expand-sm" style="background-color: #fffcbf;">
+                <div class="container-fluid">
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div id="mainNav" class="collapse navbar-collapse">
+
+                        <img src="<%= ResolveUrl("~/Images/logoVovo.png") %>"
+                            alt="Logo Receitas da Vovó"
+                            style="height: 50px;" class="ms-3" />
+
+                        <ul class="navbar-nav w-100 d-flex justify-content-evenly">
+
+                            <li class="nav-item">
+                                <a id="lnkInicio" runat="server" class="nav-link" href="/Interface/FrmInicio.aspx">Início</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a id="lnkDoces" runat="server" class="nav-link" href="/Interface/FrmDoces.aspx">Doces</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a id="lnkSalgados" runat="server" class="nav-link" href="/Interface/FrmSalgados.aspx">Salgados</a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container py-4 flex-grow-1">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+    </form>
+
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server"></asp:ContentPlaceHolder>
+
+    <script src="<%= ResolveUrl("~/Bootstrap/js/bootstrap.bundle.min.js") %>"></script>
+
+</body>
+</html>
